@@ -23,7 +23,7 @@ jobs:
       - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.2.6
+          ruby-version: "4.0.10"
           bundler-cache: true
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -33,7 +33,6 @@ jobs:
         id: pnpm-setup
         uses: pnpm/action-setup@v4
         with:
-          version: 11.25.0
           run_install: false
       - name: Get pnpm store directory
         id: pnpm-store
@@ -65,7 +64,7 @@ jobs:
       - name: Install Ruby and gems
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: 3.2.6
+          ruby-version: "4.0.10"
           bundler-cache: true
       - name: Lint Ruby files
         run: bundle exec standardrb
