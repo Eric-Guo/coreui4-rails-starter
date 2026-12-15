@@ -4,7 +4,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
 
   test "should get root after sign in" do
-    sign_in users(:user_fangzixue)
+    sign_in users(:regular_user)
     get root_url
     assert_response :success
     assert_select "body[data-controller~=?]", "coreui"
@@ -15,7 +15,7 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should redirect to admin home page if user admin" do
-    sign_in users(:user_guochunzhong)
+    sign_in users(:admin_user)
     get root_url
     assert_response :redirect
     assert_redirected_to admin_root_path

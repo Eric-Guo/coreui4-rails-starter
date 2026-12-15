@@ -1,4 +1,3 @@
 ---
 admin:
-  emails:
-    - admin@example.com
+  emails: []

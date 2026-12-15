@@ -2,7 +2,7 @@ require "application_system_test_case"
 
 class ProfileTest < ApplicationSystemTestCase
   test "saved preferences persist and apply to the sidebar and user table" do
-    user = users(:user_guochunzhong)
+    user = users(:admin_user)
     user.update!(preferred_language: "en")
     login_as user, scope: :user
     visit account_profile_path
@@ -25,6 +25,6 @@ class ProfileTest < ApplicationSystemTestCase
     assert_selector "html[lang='zh-CN']", visible: :all
     assert_selector "#sidebar.sidebar-narrow-unfoldable"
     assert_selector "select[name$='_length'] option:checked", text: "25", visible: :all
-    assert_selector "tbody tr", text: users(:user_fangzixue).email
+    assert_selector "tbody tr", text: users(:regular_user).email
   end
 end

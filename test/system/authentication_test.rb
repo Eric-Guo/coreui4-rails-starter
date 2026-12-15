@@ -2,7 +2,7 @@ require "application_system_test_case"
 
 class AuthenticationTest < ApplicationSystemTestCase
   setup do
-    @user = users(:user_guochunzhong)
+    @user = users(:admin_user)
     @user.update!(password: "test-password", preferred_language: "en")
   end
 

@@ -5,7 +5,7 @@ module Admin
     include Devise::Test::IntegrationHelpers
 
     test "admin can remove user from role" do
-      sign_in users(:user_guochunzhong)
+      sign_in users(:admin_user)
       user_role = user_roles(:ur_one)
 
       assert_difference("UserRole.count", -1) do
@@ -16,7 +16,7 @@ module Admin
     end
 
     test "non admin can not remove user from role" do
-      sign_in users(:user_fangzixue)
+      sign_in users(:regular_user)
       user_role = user_roles(:ur_one)
 
       assert_no_difference("UserRole.count") do

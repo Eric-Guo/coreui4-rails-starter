@@ -2,7 +2,7 @@ require "application_system_test_case"
 
 class AuthorizationTest < ApplicationSystemTestCase
   test "a non admin can manage their profile but cannot open admin pages" do
-    login_as users(:user_fangzixue), scope: :user
+    login_as users(:regular_user), scope: :user
     visit account_profile_path
     assert_current_path account_profile_path
     assert_selector "#user_preferred_language"

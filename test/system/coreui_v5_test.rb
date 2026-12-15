@@ -19,7 +19,7 @@ class CoreuiV5Test < ApplicationSystemTestCase
   end
 
   test "page-specific packs initialize after the application pack" do
-    login_as users(:user_guochunzhong), scope: :user
+    login_as users(:admin_user), scope: :user
 
     visit admin_root_path
     assert_selector "[data-controller='dashboard'][data-chart-initialized='true'] canvas"

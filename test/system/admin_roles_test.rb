@@ -2,7 +2,7 @@ require "application_system_test_case"
 
 class AdminRolesTest < ApplicationSystemTestCase
   setup do
-    admin = users(:user_guochunzhong)
+    admin = users(:admin_user)
     admin.update!(preferred_language: "en")
     login_as admin, scope: :user
     visit admin_roles_path
@@ -31,12 +31,12 @@ class AdminRolesTest < ApplicationSystemTestCase
 
   test "remote user search adds a role member without replacing existing members and members can be removed" do
     role = roles(:role_staff)
-    user = users(:user_fangzixue)
-    admin = users(:user_guochunzhong)
+    user = users(:regular_user)
+    admin = users(:admin_user)
     find("a[href='#{edit_admin_role_path(role)}']").click
 
     within "#coreuiModal.show" do
-      find(".selectize-input input").set("fangzixue")
+      find(".selectize-input input").set(user.email)
       find(".selectize-dropdown .option", text: user.email, exact_text: true).click
       find("input[type='submit']").click
     end

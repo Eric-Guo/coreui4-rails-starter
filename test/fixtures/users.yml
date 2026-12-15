@@ -4,8 +4,8 @@
 # model remove the "{}" from the fixture names and add the columns immediately
 # below each fixture, per the syntax in the comments below
 #
-user_guochunzhong:
-  email: guochunzhong@thape.com.cn
+admin_user:
+  email: admin@example.test
 
-user_fangzixue:
-  email: fangzixue@thape.com.cn
+regular_user:
+  email: member@example.test

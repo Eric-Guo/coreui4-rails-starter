@@ -1,12 +1,12 @@
 ---
 ur_one:
-  user: user_guochunzhong
+  user: admin_user
   role: role_staff
 
 ur_two:
-  user: user_fangzixue
+  user: regular_user
   role: role_intern
 
 ur_three:
-  user: user_fangzixue
+  user: regular_user
   role: role_guest

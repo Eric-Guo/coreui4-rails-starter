@@ -2,10 +2,10 @@ require "application_system_test_case"
 
 class AdminUsersTest < ApplicationSystemTestCase
   setup do
-    admin = users(:user_guochunzhong)
+    admin = users(:admin_user)
     admin.update!(preferred_language: "en")
     login_as admin, scope: :user
-    @user = users(:user_fangzixue)
+    @user = users(:regular_user)
     visit admin_users_path
     assert_selector "tbody tr", text: @user.email
   end
@@ -15,7 +15,7 @@ class AdminUsersTest < ApplicationSystemTestCase
     search.set(@user.email)
     within "tbody" do
       assert_text @user.email
-      assert_no_text users(:user_guochunzhong).email
+      assert_no_text users(:admin_user).email
     end
 
     search.set("no-such-user@example.com")
@@ -25,7 +25,7 @@ class AdminUsersTest < ApplicationSystemTestCase
     search.set("")
     within "tbody" do
       assert_text @user.email
-      assert_text users(:user_guochunzhong).email
+      assert_text users(:admin_user).email
     end
   end
 
